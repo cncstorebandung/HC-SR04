@@ -1,0 +1,35 @@
+#define echoPin 2    // Pin Echo terhubung ke D2
+#define trigPin 3    // Pin Trigger terhubung ke D3
+
+long duration;       // Variabel untuk menyimpan durasi pantulan
+int distance;        // Variabel untuk menyimpan jarak
+
+void setup() {
+  pinMode(trigPin, OUTPUT); // Set pin Trigger sebagai OUTPUT
+  pinMode(echoPin, INPUT);  // Set pin Echo sebagai INPUT
+  Serial.begin(9600);       // Memulai komunikasi serial
+}
+
+void loop() {
+  // Membersihkan kondisi trigPin
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  // Mengirimkan gelombang ultrasonik
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // Membaca durasi pantulan gelombang
+  duration = pulseIn(echoPin, HIGH);
+
+  // Menghitung jarak (cm)
+  distance = duration * 0.034 / 2;
+
+  // Menampilkan hasil ke Serial Monitor
+  Serial.print("Jarak: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  delay(500); // Delay agar pembacaan lebih stabil
+}
